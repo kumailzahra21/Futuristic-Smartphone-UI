@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Zenith OS 2027 - Future Mobile UI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="device-wrapper-2027">
+
+        <div class="edge-lighting" id="edge-light"></div>
+
+        <div class="dynamic-island" id="dynamic-island">
+            <div class="island-content">
+                <span id="island-text">System Ready</span>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-left">
+                <span class="carrier-name">VIVO NextGen</span>
+                <span id="status-time">00:00</span>
+            </div>
+            <div class="status-right">
+                <span class="icon">📶</span>
+                <span class="icon">📶</span>
+                <span class="icon" id="wifi-icon">⚡</span>
+                <span id="status-battery">100%</span>
+                <span class="icon">🔋</span>
+            </div>
+        </div>
+
+        <div class="notification-panel" id="notification-panel">
+            <div class="panel-handle" id="panel-handle"></div>
+            <div class="panel-content">
+                <h3>Quick Settings</h3>
+                <div class="quick-toggles">
+                    <div class="toggle-btn active" onclick="toggleWifi()">Wi-Fi</div>
+                    <div class="toggle-btn active">Bluetooth</div>
+                    <div class="toggle-btn" onclick="toggleFlashlight()">Flashlight</div>
+                    <div class="toggle-btn">Aeroplane</div>
+                </div>
+                <div class="sliders">
+                    <label>Volume: <input type="range" min="0" max="100" value="80"
+                            oninput="adjustVolume(this.value)"></label>
+                    <label>Brightness: <input type="range" min="10" max="100" value="90"
+                            oninput="adjustBrightness(this.value)"></label>
+                </div>
+                <div class="notifications-list">
+                    <h4>Notifications</h4>
+                    <div class="noti-item"><strong>WhatsApp</strong>: Mma sent a message.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lock-screen" id="lock-screen">
+            <div class="lock-clock">
+                <h1 id="lock-time">00:00</h1>
+                <p id="lock-date">Day, Date Month</p>
+            </div>
+
+            <div class="widget-stack">
+                <div class="widget-item">
+                    <span id="widget-quote">"Code is poetry."</span>
+                </div>
+            </div>
+
+            <div class="auth-container">
+                <div class="fingerprint-btn" onclick="authenticateUser()">
+                    <div class="fp-icon">🧬</div>
+                    <p>Hold Fingerprint to Unlock</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="home-screen" id="home-screen">
+
+            <div class="smart-widgets-container">
+                <div class="widget weather-wid">
+                    <h5 id="wid-temp">32°C</h5>
+                    <p id="wid-city">Karachi</p>
+                    <span id="wid-desc">Sunny</span>
+                </div>
+                <div class="widget news-wid">
+                    <h5>Trending 2026</h5>
+                    <p id="trending-feed">Loading future tech news feed...</p>
+                </div>
+            </div>
+
+            <div class="apps-grid">
+                <div class="app-icon-wrapper" onclick="launchApp('whatsapp')">
+                    <div class="icon-design whatsapp-bg">💬<span class="badge">3</span></div>
+                    <span class="app-title">WhatsApp</span>
+                </div>
+                <div class="app-icon-wrapper" onclick="launchApp('instagram')">
+                    <div class="icon-design instagram-bg">📸</div>
+                    <span class="app-title">Instagram</span>
+                </div>
+                <div class="app-icon-wrapper" onclick="launchApp('phone')">
+                    <div class="icon-design phone-bg">📞</div>
+                    <span class="app-title">Phone</span>
+                </div>
+                <div class="app-icon-wrapper" onclick="launchApp('camera')">
+                    <div class="icon-design camera-bg">📷</div>
+                    <span class="app-title">Camera</span>
+                </div>
+                <div class="app-icon-wrapper" onclick="launchApp('gallery')">
+                    <div class="icon-design gallery-bg">🖼️</div>
+                    <span class="app-title">Gallery</span>
+                </div>
+                <div class="app-icon-wrapper" onclick="launchApp('snapchat')">
+                    <div class="icon-design snapchat-bg">👻</div>
+                    <span class="app-title">Snapchat</span>
+                </div>
+                <div class="app-icon-wrapper" onclick="launchApp('facebook')">
+                    <div class="icon-design facebook-bg">📘</div>
+                    <span class="app-title">Facebook</span>
+                </div>
+                <div class="app-icon-wrapper" onclick="launchApp('weather')">
+                    <div class="icon-design weather-bg">🌤️</div>
+                    <span class="app-title">Weather</span>
+                </div>
+                <div class="app-icon-wrapper" onclick="launchApp('game')">
+                    <div class="icon-design game-bg">🎮</div>
+                    <span class="app-title">Mini Game</span>
+                </div>
+                <div class="app-icon-wrapper" onclick="launchApp('settings')">
+                    <div class="icon-design settings-bg">⚙️</div>
+                    <span class="app-title">Settings</span>
+                </div>
+            </div>
+
+            <div class="floating-dock">
+                <div class="dock-icon" onclick="launchApp('phone')">📞</div>
+                <div class="dock-icon" onclick="launchApp('whatsapp')">💬</div>
+                <div class="dock-icon" onclick="launchApp('instagram')">📸</div>
+                <div class="dock-icon" onclick="launchApp('gallery')">🖼️</div>
+            </div>
+        </div>
+
+        <div class="app-window-sandbox" id="app-sandbox">
+
+            <div class="sandbox-header">
+                <button class="app-back-btn" onclick="exitCurrentApp()">◀ Back</button>
+                <h4 id="sandbox-title">App</h4>
+                <div class="header-spacer"></div>
+            </div>
+
+            <div class="sandbox-view-area" id="sandbox-content-view">
+            </div>
+        </div>
+
+        <div class="bottom-gesture-bar" onclick="returnToHome()"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
